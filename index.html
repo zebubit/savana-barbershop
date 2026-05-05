@@ -10,27 +10,27 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Barbearia Savana Barbershop | Uberaba, MG">
 <meta property="og:description" content="Conforto e qualidade em Uberaba. Corte, barba, combo e muito mais. (34) 99856-7921.">
-<meta property="og:image" content="FOTOS/SAV.webp">
+<meta property="og:image" content="FOTOS/ambiente.webp">
 <meta property="og:url" content="https://savanabarbershop.com.br/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Barbearia Savana Barbershop | Uberaba, MG">
-<meta name="twitter:image" content="FOTOS/SAV.webp">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="twitter:image" content="FOTOS/ambiente.webp">
+<meta name="theme-color" content="#07101F">
 <link rel="icon" href="FOTOS/logo.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Jost:wght@300;400;500;600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --dark:#0A0A0A;
-  --dark2:#111111;
-  --dark3:#1A1200;
+  --dark:#07101F;
+  --dark2:#0B1627;
+  --dark3:#0F1E36;
+  --navy:#1A3060;
   --gold:#C9A020;
   --gold2:#E8C040;
-  --amber:#8B5E00;
   --ink:#F0EDE8;
-  --muted:#888580;
+  --muted:#8892A0;
   --gold-rgb:201,160,32;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -60,13 +60,13 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
 #scroll-top:hover{transform:translateY(-3px);background:rgba(201,160,32,0.2);}
 
 /* COOKIE */
-#cookie-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,10,0.97);border-top:1px solid rgba(201,160,32,0.25);padding:1rem 5%;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:9990;font-size:0.8rem;color:rgba(240,237,232,0.6);}
+#cookie-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(7,16,31,0.97);border-top:1px solid rgba(201,160,32,0.25);padding:1rem 5%;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:9990;font-size:0.8rem;color:rgba(240,237,232,0.6);}
 #cookie-bar a{color:var(--gold);}
 #cookie-bar button{background:var(--gold);color:var(--dark);border:none;padding:0.45rem 1.4rem;border-radius:2px;cursor:pointer;font-weight:700;font-family:'Jost',sans-serif;font-size:0.8rem;}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;height:72px;display:flex;align-items:center;justify-content:space-between;transition:background 0.35s,height 0.35s;}
-nav.scrolled{background:rgba(10,10,10,0.97);backdrop-filter:blur(16px);box-shadow:0 2px 32px rgba(0,0,0,0.6);height:62px;}
+nav.scrolled{background:rgba(7,16,31,0.97);backdrop-filter:blur(16px);box-shadow:0 2px 32px rgba(0,0,0,0.6);height:62px;}
 .nav-logo{display:flex;align-items:center;gap:12px;}
 .nav-logo img{width:44px;height:44px;object-fit:contain;filter:brightness(0) invert(1);}
 .nav-logo-text{line-height:1.1;}
@@ -93,8 +93,8 @@ nav.scrolled{background:rgba(10,10,10,0.97);backdrop-filter:blur(16px);box-shado
 
 /* HERO */
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;background-image:url('FOTOS/SAV.webp');background-size:cover;background-position:center top;transform:scale(1.05);transition:transform 8s ease;}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,0.92) 0%,rgba(10,10,10,0.65) 50%,rgba(10,10,10,0.3) 100%),linear-gradient(to top,rgba(10,10,10,0.9) 0%,transparent 50%);}
+.hero-bg{position:absolute;inset:0;background-image:url('FOTOS/ambiente.webp');background-size:cover;background-position:center center;transform:scale(1.05);transition:transform 8s ease;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,16,31,0.92) 0%,rgba(7,16,31,0.65) 50%,rgba(7,16,31,0.3) 100%),linear-gradient(to top,rgba(7,16,31,0.9) 0%,transparent 50%);}
 .hero-grid-bg{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(255,255,255,0.015) 80px,rgba(255,255,255,0.015) 81px),repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(255,255,255,0.015) 80px,rgba(255,255,255,0.015) 81px);pointer-events:none;}
 .hero-watermark{position:absolute;bottom:-8%;right:-2%;font-family:'Bebas Neue',sans-serif;font-size:clamp(12rem,22vw,22rem);color:rgba(255,255,255,0.018);line-height:1;pointer-events:none;user-select:none;letter-spacing:0.05em;}
 .hero-content{position:relative;z-index:2;padding:0 5% 5rem;max-width:800px;}
@@ -278,27 +278,27 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
 .footer-inner{max-width:1100px;margin:0 auto;}
 .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:3rem;margin-bottom:3rem;}
 .footer-brand img{height:48px;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:1rem;}
-.footer-brand p{font-size:0.85rem;color:rgba(240,237,232,0.4);line-height:1.7;max-width:280px;}
+.footer-brand p{font-size:0.85rem;color:rgba(240,237,232,0.72);line-height:1.7;max-width:280px;}
 .footer-social{display:flex;gap:0.75rem;margin-top:1.2rem;}
-.footer-social a{width:36px;height:36px;border:1px solid rgba(201,160,32,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(240,237,232,0.4);transition:border-color 0.2s,color 0.2s;}
+.footer-social a{width:36px;height:36px;border:1px solid rgba(201,160,32,0.35);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(240,237,232,0.65);transition:border-color 0.2s,color 0.2s;}
 .footer-social a:hover{border-color:var(--gold);color:var(--gold);}
 .footer-col h4{font-size:0.68rem;font-weight:700;color:var(--gold);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1.2rem;}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.65rem;}
-.footer-col ul li a{font-size:0.85rem;color:rgba(240,237,232,0.4);transition:color 0.2s;}
+.footer-col ul li a{font-size:0.85rem;color:rgba(240,237,232,0.72);transition:color 0.2s;}
 .footer-col ul li a:hover{color:var(--gold);}
-.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
 .footer-legal{display:flex;gap:1.5rem;flex-wrap:wrap;}
-.footer-legal a{font-size:0.72rem;color:rgba(240,237,232,0.3);transition:color 0.2s;}
+.footer-legal a{font-size:0.72rem;color:rgba(240,237,232,0.65);transition:color 0.2s;}
 .footer-legal a:hover{color:var(--gold);}
-.footer-copy{font-size:0.72rem;color:rgba(240,237,232,0.2);}
-.footer-dev{font-size:0.72rem;color:rgba(240,237,232,0.2);text-align:right;}
-.footer-dev a{color:rgba(201,160,32,0.45);transition:color 0.2s;}
+.footer-copy{font-size:0.72rem;color:rgba(240,237,232,0.55);}
+.footer-dev{font-size:0.72rem;color:rgba(240,237,232,0.55);text-align:right;}
+.footer-dev a{color:rgba(201,160,32,0.85);transition:color 0.2s;}
 .footer-dev a:hover{color:var(--gold);}
 
 /* MOBILE CTA */
 .mobile-cta-bar{display:none;}
 @media(max-width:768px){
-  .mobile-cta-bar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:990;padding:0.75rem 1rem;background:rgba(10,10,10,0.97);border-top:1px solid rgba(201,160,32,0.3);}
+  .mobile-cta-bar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:990;padding:0.75rem 1rem;background:rgba(7,16,31,0.97);border-top:1px solid rgba(201,160,32,0.3);}
   .mobile-cta-btn{display:block;background:var(--gold);color:var(--dark);text-align:center;padding:0.9rem;border-radius:4px;font-weight:700;font-size:0.95rem;letter-spacing:0.05em;}
   body{padding-bottom:80px;}
 }
@@ -347,6 +347,13 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;opacity:0.9;">
+    <img src="FOTOS/logo.webp" alt="Logo Savana" style="width:48px;height:48px;object-fit:contain;filter:brightness(0) invert(1);">
+    <div style="line-height:1.1;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.1em;color:#F0EDE8;">SAVANA</div>
+      <div style="font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(201,160,32,0.8);">Barbershop</div>
+    </div>
+  </div>
   <a href="#servicos" class="mob-link">Serviços</a>
   <a href="#sobre" class="mob-link">Sobre</a>
   <a href="#depoimentos" class="mob-link">Avaliações</a>
@@ -696,7 +703,7 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
         <div class="reel-caption">Resultado do dia na Savana</div>
       </div>
       <div class="reel-wrap reveal reveal-d1">
-        <video src="FOTOS/vid2.mp4" controls muted playsinline preload="none" poster="FOTOS/SAV.webp" aria-label="Reel Barbearia Savana 2"></video>
+        <video src="FOTOS/vid2.mp4" controls muted playsinline preload="none" poster="FOTOS/social1.webp" aria-label="Reel Barbearia Savana 2"></video>
         <div class="reel-caption">Técnica e precisão em cada corte</div>
       </div>
       <div class="reel-wrap reveal reveal-d2">
@@ -806,7 +813,7 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
           <li><a href="https://wa.me/5534998567921" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="https://www.instagram.com/savanabarbearia/" target="_blank" rel="noopener">@savanabarbearia</a></li>
         </ul>
-        <div style="margin-top:1.2rem;font-size:0.78rem;color:rgba(240,237,232,0.3);line-height:1.6;">
+        <div style="margin-top:1.2rem;font-size:0.78rem;color:rgba(240,237,232,0.65);line-height:1.6;">
           Av. N. Sra. do Desterro, 1745<br>
           Loja 15, Jardim Elza Amui I<br>
           Uberaba-MG<br>
@@ -819,7 +826,7 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
         <a href="politica-de-privacidade.html">Política de Privacidade</a>
         <a href="termos-de-uso.html">Termos de Uso</a>
       </div>
-      <div class="footer-copy">© 2025 Barbearia Savana Barbershop. Todos os direitos reservados.</div>
+      <div class="footer-copy">© 2026 Barbearia Savana Barbershop. Todos os direitos reservados.</div>
       <div class="footer-dev">Desenvolvido por <a href="https://zebubit.com.br" target="_blank" rel="noopener">Zebubit Assessoria</a></div>
     </div>
   </div>
