@@ -10,23 +10,24 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Barbearia Savana Barbershop | Uberaba, MG">
 <meta property="og:description" content="Conforto e qualidade em Uberaba. Corte, barba, combo e muito mais. (34) 99856-7921.">
-<meta property="og:image" content="FOTOS/ambiente.webp">
+<meta property="og:image" content="https://savanabarbershop.com.br/FOTOS/SAV.webp">
 <meta property="og:url" content="https://savanabarbershop.com.br/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Barbearia Savana Barbershop | Uberaba, MG">
-<meta name="twitter:image" content="FOTOS/ambiente.webp">
-<meta name="theme-color" content="#07101F">
-<link rel="icon" href="FOTOS/logo.webp" type="image/webp">
+<meta name="twitter:image" content="https://savanabarbershop.com.br/FOTOS/SAV.webp">
+<meta name="theme-color" content="#060F1C">
+<link rel="icon" href="FOTOS/logo_transparent.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Jost:wght@300;400;500;600;700&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{
-  --dark:#07101F;
-  --dark2:#0B1627;
-  --dark3:#0F1E36;
-  --navy:#1A3060;
+  --dark:#060F1C;
+  --dark2:#091625;
+  --dark3:#0D1E35;
+  --navy:#0F2040;
+  --navy2:#1A3A6A;
   --gold:#C9A020;
   --gold2:#E8C040;
   --ink:#F0EDE8;
@@ -57,6 +58,22 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
 /* SCROLL TOP */
 #scroll-top{position:fixed;bottom:2rem;left:2rem;width:44px;height:44px;background:rgba(201,160,32,0.1);border:1px solid rgba(201,160,32,0.35);border-radius:50%;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 0.3s,transform 0.3s;z-index:998;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.2rem;}
 #scroll-top.visible{opacity:1;pointer-events:auto;}
+
+/* MUSIC PLAYER */
+#music-btn{position:fixed;bottom:5.5rem;left:2rem;width:44px;height:44px;background:rgba(201,160,32,0.1);border:1px solid rgba(201,160,32,0.35);border-radius:50%;cursor:pointer;z-index:998;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;transition:background 0.3s,transform 0.2s;opacity:0.85;}
+#music-btn:hover{background:rgba(201,160,32,0.22);transform:scale(1.08);}
+#music-btn.playing{background:rgba(201,160,32,0.2);border-color:var(--gold);}
+#music-btn .music-bars{display:flex;align-items:flex-end;gap:2px;height:16px;}
+#music-btn .music-bars span{display:block;width:3px;background:var(--gold);border-radius:2px;animation:none;}
+#music-btn.playing .music-bars span:nth-child(1){animation:bar1 0.8s ease infinite;}
+#music-btn.playing .music-bars span:nth-child(2){animation:bar2 0.6s ease infinite 0.1s;}
+#music-btn.playing .music-bars span:nth-child(3){animation:bar3 0.7s ease infinite 0.2s;}
+#music-btn.playing .music-bars span:nth-child(4){animation:bar1 0.9s ease infinite 0.05s;}
+#music-btn .music-bars span{height:6px;}
+@keyframes bar1{0%,100%{height:4px}50%{height:14px}}
+@keyframes bar2{0%,100%{height:10px}50%{height:4px}}
+@keyframes bar3{0%,100%{height:7px}50%{height:13px}}
+#music-tooltip{position:fixed;bottom:5.5rem;left:5.5rem;background:rgba(7,16,31,0.92);border:1px solid rgba(201,160,32,0.2);border-radius:4px;padding:0.35rem 0.75rem;font-size:0.7rem;color:rgba(240,237,232,0.6);letter-spacing:0.08em;white-space:nowrap;z-index:997;opacity:0;pointer-events:none;transition:opacity 0.3s;}
 #scroll-top:hover{transform:translateY(-3px);background:rgba(201,160,32,0.2);}
 
 /* COOKIE */
@@ -93,16 +110,19 @@ nav.scrolled{background:rgba(7,16,31,0.97);backdrop-filter:blur(16px);box-shadow
 
 /* HERO */
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;background-image:url('FOTOS/ambiente.webp');background-size:cover;background-position:center center;transform:scale(1.05);transition:transform 8s ease;}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(7,16,31,0.92) 0%,rgba(7,16,31,0.65) 50%,rgba(7,16,31,0.3) 100%),linear-gradient(to top,rgba(7,16,31,0.9) 0%,transparent 50%);}
+.hero-bg{position:absolute;inset:0;overflow:hidden;background:#060F1C;}
+.hero-bg video{position:absolute;right:0;top:50%;transform:translateY(-50%);height:82%;width:auto;max-width:none;}
+@media(max-width:768px){.hero-bg video{left:50%;top:0;transform:translateX(-50%);right:auto;height:100%;width:auto;}}
+@media(prefers-reduced-motion:reduce){.hero-bg video{display:none;}.hero-bg{background-image:url('FOTOS/SAV.webp');background-size:cover;background-position:right center;}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(6,15,28,0.82) 0%,rgba(8,18,40,0.55) 45%,rgba(10,22,50,0.12) 100%),linear-gradient(to top,rgba(6,15,28,0.88) 0%,rgba(6,15,28,0.25) 45%,transparent 70%);}
 .hero-grid-bg{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(255,255,255,0.015) 80px,rgba(255,255,255,0.015) 81px),repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(255,255,255,0.015) 80px,rgba(255,255,255,0.015) 81px);pointer-events:none;}
 .hero-watermark{position:absolute;bottom:-8%;right:-2%;font-family:'Bebas Neue',sans-serif;font-size:clamp(12rem,22vw,22rem);color:rgba(255,255,255,0.018);line-height:1;pointer-events:none;user-select:none;letter-spacing:0.05em;}
 .hero-content{position:relative;z-index:2;padding:0 5% 5rem;max-width:800px;}
 .hero-eyebrow{font-size:0.72rem;font-weight:600;color:var(--gold);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:0.75rem;}
 .hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);color:var(--ink);line-height:0.95;letter-spacing:0.04em;margin-bottom:1.2rem;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);color:var(--ink);line-height:0.95;letter-spacing:0.04em;margin-bottom:1.2rem;text-shadow:0 4px 40px rgba(0,0,0,0.9),0 2px 12px rgba(0,0,0,0.7);}
 .hero h1 span{background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-lead{font-size:1rem;color:rgba(240,237,232,0.65);line-height:1.7;max-width:480px;border-left:2px solid var(--gold);padding-left:1rem;margin-bottom:2rem;}
+.hero-lead{font-size:1rem;color:rgba(240,237,232,0.85);line-height:1.7;max-width:480px;border-left:2px solid var(--gold);padding-left:1rem;margin-bottom:2rem;text-shadow:0 2px 16px rgba(0,0,0,0.8);}
 .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;}
 .btn-primary{background:var(--gold);color:var(--dark);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.9rem 2.2rem;border-radius:2px;transition:background 0.2s,transform 0.2s;display:inline-block;}
 .btn-primary:hover{background:var(--gold2);transform:translateY(-2px);}
@@ -122,7 +142,7 @@ nav.scrolled{background:rgba(7,16,31,0.97);backdrop-filter:blur(16px);box-shadow
 @keyframes scroll-line{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
 
 /* STATS */
-.stats{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.1);border-bottom:1px solid rgba(201,160,32,0.1);padding:2.5rem 5%;}
+.stats{background:linear-gradient(135deg,#0A1830 0%,#0E2248 50%,#0A1830 100%);border-top:1px solid rgba(26,58,106,0.6);border-bottom:1px solid rgba(201,160,32,0.15);padding:2.5rem 5%;}
 .stats-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
 .stat-item{text-align:center;padding:1.5rem 1rem;position:relative;}
 .stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:rgba(201,160,32,0.15);}
@@ -301,6 +321,11 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
   .mobile-cta-bar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:990;padding:0.75rem 1rem;background:rgba(7,16,31,0.97);border-top:1px solid rgba(201,160,32,0.3);}
   .mobile-cta-btn{display:block;background:var(--gold);color:var(--dark);text-align:center;padding:0.9rem;border-radius:4px;font-weight:700;font-size:0.95rem;letter-spacing:0.05em;}
   body{padding-bottom:80px;}
+  #scroll-top{bottom:5.5rem;}
+  #music-btn{bottom:8.5rem;}
+  #music-tooltip{display:none;}
+  .hero-content{padding-bottom:6rem;}
+  .whats-window{width:min(300px,calc(100vw - 3rem));}
 }
 
 /* REVEAL */
@@ -339,6 +364,13 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
 <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 <button id="scroll-top" aria-label="Voltar ao topo">↑</button>
 
+<button id="music-btn" aria-label="Tocar música ambiente" title="Música ambiente">
+  <div class="music-bars">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</button>
+<div id="music-tooltip">Clique para tocar</div>
+
 <!-- COOKIE -->
 <div id="cookie-bar" style="display:none;">
   <span>Usamos cookies essenciais para o funcionamento do site. <a href="politica-de-privacidade.html">Saiba mais</a>.</span>
@@ -348,7 +380,7 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu">
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;opacity:0.9;">
-    <img src="FOTOS/logo.webp" alt="Logo Savana" style="width:48px;height:48px;object-fit:contain;filter:brightness(0) invert(1);">
+    <img src="FOTOS/logo_transparent.png" alt="Logo Savana" style="width:48px;height:48px;object-fit:contain;filter:brightness(0) invert(1);">
     <div style="line-height:1.1;">
       <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.1em;color:#F0EDE8;">SAVANA</div>
       <div style="font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(201,160,32,0.8);">Barbershop</div>
@@ -365,7 +397,7 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
 <!-- NAV -->
 <nav id="nav">
   <a href="#" class="nav-logo">
-    <img src="FOTOS/logo.webp" alt="Logo Barbearia Savana">
+    <img src="FOTOS/logo_transparent.png" alt="Logo Barbearia Savana">
     <div class="nav-logo-text">
       <div class="nav-logo-name">Savana</div>
       <div class="nav-logo-sub">Barbershop · Uberaba</div>
@@ -391,7 +423,12 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
 
 <!-- HERO -->
 <section class="hero" id="inicio">
-  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-bg" id="hero-bg">
+    <video autoplay muted loop playsinline poster="FOTOS/SAV.webp" preload="auto" aria-hidden="true">
+      <source src="FOTOS/videotopo.webm" type="video/webm">
+      <source src="FOTOS/videotopo.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="hero-overlay"></div>
   <div class="hero-grid-bg"></div>
   <div class="hero-watermark" aria-hidden="true">SAVANA</div>
@@ -511,10 +548,10 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
   <div class="galeria-inner">
     <div class="galeria-fotos reveal">
       <div class="galeria-foto-main">
-        <img src="FOTOS/ambiente.webp" alt="Ambiente interno da Barbearia Savana" loading="lazy">
+        <img src="FOTOS/fachada.webp" alt="Fachada da Barbearia Savana em Uberaba" loading="lazy">
       </div>
       <div class="galeria-foto-sm">
-        <img src="FOTOS/barba.webp" alt="Serviço de barba na Savana" loading="lazy">
+        <img src="FOTOS/barba2.webp" alt="Profissional em atendimento na Savana" loading="lazy">
       </div>
       <div class="galeria-foto-sm">
         <img src="FOTOS/kids.webp" alt="Atendimento kids na Savana" loading="lazy">
@@ -707,7 +744,7 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
         <div class="reel-caption">Técnica e precisão em cada corte</div>
       </div>
       <div class="reel-wrap reveal reveal-d2">
-        <video src="FOTOS/vid3.mp4" controls muted playsinline preload="none" poster="FOTOS/ambiente.webp" aria-label="Reel Barbearia Savana 3"></video>
+        <video src="FOTOS/vid3.mp4" controls muted playsinline preload="none" poster="FOTOS/ambiente1.webp" aria-label="Reel Barbearia Savana 3"></video>
         <div class="reel-caption">O ambiente que você merece</div>
       </div>
     </div>
@@ -774,7 +811,7 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="FOTOS/logo.webp" alt="Logo Barbearia Savana">
+        <img src="FOTOS/logo_transparent.png" alt="Logo Barbearia Savana">
         <p>Conforto e qualidade para cuidar do seu visual e da sua autoestima. Barbearia Savana Barbershop, Uberaba-MG.</p>
         <div class="footer-social">
           <a href="https://www.instagram.com/savanabarbearia/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -841,7 +878,7 @@ footer{background:var(--dark2);border-top:1px solid rgba(201,160,32,0.12);paddin
   <div class="whats-window" id="whats-window">
     <div class="whats-header">
       <div class="whats-avatar">
-        <img src="FOTOS/logo.webp" alt="Logo Savana" style="width:100%;height:100%;object-fit:cover;filter:brightness(0) invert(1);">
+        <img src="FOTOS/logo_transparent.png" alt="Logo Savana" style="width:100%;height:100%;object-fit:cover;filter:brightness(0) invert(1);">
       </div>
       <div class="whats-info"><strong>Barbearia Savana</strong><span>Online agora</span></div>
       <button class="whats-close-btn" id="whats-close" aria-label="Fechar">×</button>
@@ -902,13 +939,13 @@ window.addEventListener('scroll', () => {
   document.getElementById('read-progress').style.width = (p * 100) + '%';
   document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
   document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400);
-});
+}, {passive:true});
 
-// HERO PARALLAX
+// HERO PARALLAX (desktop only)
 const heroBg = document.getElementById('hero-bg');
 window.addEventListener('scroll', () => {
-  if (heroBg) heroBg.style.transform = 'scale(1.05) translateY(' + (window.scrollY * 0.3) + 'px)';
-});
+  if (heroBg && window.innerWidth > 768) heroBg.style.transform = 'translateY(' + (window.scrollY * 0.25) + 'px)';
+}, {passive:true});
 
 // CURSOR
 const dot = document.getElementById('cursor-dot');
@@ -1022,6 +1059,23 @@ document.getElementById('form-agendamento').addEventListener('submit', e => {
 document.getElementById('modal-close-btn').addEventListener('click', () => document.getElementById('modal-sucesso').classList.remove('active'));
 document.getElementById('modal-sucesso').addEventListener('click', e => { if (e.target === document.getElementById('modal-sucesso')) document.getElementById('modal-sucesso').classList.remove('active'); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modal-sucesso').classList.remove('active'); });
+
+// MUSIC PLAYER — desmuta o vídeo hero
+const musicBtn = document.getElementById('music-btn');
+const musicTooltip = document.getElementById('music-tooltip');
+const heroVideo = document.querySelector('.hero-bg video');
+if (musicBtn && heroVideo) {
+  heroVideo.volume = 0.4;
+  musicBtn.addEventListener('mouseenter', () => { musicTooltip.style.opacity = '1'; });
+  musicBtn.addEventListener('mouseleave', () => { musicTooltip.style.opacity = '0'; });
+  musicBtn.addEventListener('click', () => {
+    heroVideo.muted = !heroVideo.muted;
+    const on = !heroVideo.muted;
+    musicBtn.classList.toggle('playing', on);
+    musicBtn.setAttribute('aria-label', on ? 'Silenciar música' : 'Tocar música ambiente');
+    musicTooltip.textContent = on ? 'Clique para silenciar' : 'Clique para tocar';
+  });
+}
 
 // STATUS ABERTO
 (function(){
