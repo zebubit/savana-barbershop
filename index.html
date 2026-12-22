@@ -350,6 +350,33 @@ footer.pe{border-top:1px solid rgba(201,160,32,.35);padding:56px 0 40px;font-siz
   .js .r{opacity:1;transform:none}.js .c h2{clip-path:none}
   .espaco{height:auto}
 }
+/*CSS-PRODUTOS*/
+.pd{background:var(--navy);padding:clamp(80px,11vw,150px) 0}
+.pd-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.pd-top .cab{margin-bottom:0}
+.pd-v{position:relative;aspect-ratio:4/5;max-height:420px;justify-self:end;width:100%;max-width:336px;overflow:hidden;border:1px solid rgba(201,160,32,.45)}
+.pd-v video{width:100%;height:100%;object-fit:cover}
+.pd-v span{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);background:linear-gradient(transparent,rgba(6,15,28,.9))}
+.pd-ch{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pd-ch button{min-height:44px;padding:10px 20px;border:1px solid rgba(232,192,64,.45);border-radius:99px;font-size:.9rem;letter-spacing:.06em;color:var(--ink);transition:background-color .25s,color .25s}
+.pd-ch button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:600}
+.pd-g{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:clamp(14px,2vw,24px)}
+.pd-c[hidden]{display:none}
+.pd-c a{display:flex;flex-direction:column;height:100%;background:var(--navy2);border:1px solid rgba(255,255,255,.08);transition:border-color .3s,transform .4s var(--ease)}
+.pd-c a:hover{border-color:var(--gold);transform:translateY(-4px)}
+.pd-f{aspect-ratio:4/5;overflow:hidden;background:#0d1626}
+.pd-f img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pd-c a:hover .pd-f img{transform:scale(1.05)}
+.pd-t{display:flex;flex-direction:column;flex:1;padding:18px 18px 20px}
+.pd-m{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.pd-t h3{font-size:1.9rem;margin-top:6px}
+.pd-t p{margin-top:6px;font-size:.92rem;color:var(--soft);flex:1}
+.pd-b{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.pd-b b{font:400 1.9rem/1 'Bebas Neue',Impact,sans-serif;color:var(--gold2);letter-spacing:.02em}
+.pd-b span{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600}
+.pd-n{margin-top:28px;font-size:.85rem;color:var(--soft)}
+@media(max-width:760px){.pd-top{grid-template-columns:1fr}.pd-v{justify-self:start;max-width:100%;aspect-ratio:16/10}.pd-g{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-t{padding:14px}.pd-t h3{font-size:1.45rem}.pd-t p{font-size:.82rem}.pd-b{flex-direction:column;align-items:flex-start}.pd-b b{font-size:1.6rem}}
+/*/CSS-PRODUTOS*/
 </style>
 </head>
 <body>
@@ -372,6 +399,7 @@ footer.pe{border-top:1px solid rgba(201,160,32,.35);padding:56px 0 40px;font-siz
     <button class="abre" id="abre" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
     <div class="menu" id="menu">
       <a href="#servicos">Serviços</a>
+      <a href="#produtos">Produtos</a>
       <a href="#sobre">Espaço</a>
       <a href="#reels">Vídeos</a>
       <a href="#depoimentos">Avaliações</a>
@@ -438,6 +466,66 @@ footer.pe{border-top:1px solid rgba(201,160,32,.35);padding:56px 0 40px;font-siz
     <img data-src="FOTOS/site/corte.webp" alt=""><img data-src="FOTOS/site/barba.webp" alt=""><img data-src="FOTOS/barba2.webp" alt=""><img data-src="FOTOS/site/ambiente.webp" alt=""><img data-src="FOTOS/site/perfil.webp" alt=""><img data-src="FOTOS/site/lavagem.webp" alt="">
   </div>
 </section>
+
+<!--PRODUTOS-->
+<section class="pd" id="produtos">
+  <div class="wrap">
+    <div class="pd-top">
+      <div class="cab"><h2>Leve a Savana <em>para casa</em></h2><p>Os mesmos produtos que usamos na cadeira, para manter o corte e a barba em dia. Toque no produto e o pedido já abre no WhatsApp.</p>
+        <div class="pd-ch" role="group" aria-label="Filtrar produtos"><button type="button" data-g="todos" aria-pressed="true">Todos</button><button type="button" data-g="cabelo" aria-pressed="false">Cabelo</button><button type="button" data-g="barba" aria-pressed="false">Barba</button><button type="button" data-g="tratamento" aria-pressed="false">Tratamento</button></div></div>
+      <div class="pd-v"><video src="FOTOS/produtos/prateleira.mp4" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span>Na prateleira da Savana</span></div>
+    </div>
+    <ul class="pd-g" id="pd-g"><li class="pd-c r" data-g="cabelo"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Power%20Paste%20Matte%20DomGemiv%20%28R%24%2065%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/pasta-matte-domgemiv.webp" width="640" height="800" loading="lazy" alt="Power Paste Matte DomGemiv"></div>
+<div class="pd-t"><span class="pd-m">DomGemiv</span><h3>Power Paste Matte</h3><p>Pasta de efeito seco, sem brilho · 90 g</p>
+<div class="pd-b"><b>R$ 65</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="cabelo"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Cera%20Brilho%20DomGemiv%20%28R%24%2060%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/cera-brilho-domgemiv.webp" width="640" height="800" loading="lazy" alt="Cera Brilho DomGemiv"></div>
+<div class="pd-t"><span class="pd-m">DomGemiv</span><h3>Cera Brilho</h3><p>Fixação com brilho para o penteado clássico · 150 g</p>
+<div class="pd-b"><b>R$ 60</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="cabelo"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Pomada%20Teia%20DomGemiv%20%28R%24%2045%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/pomada-teia-domgemiv.webp" width="640" height="800" loading="lazy" alt="Pomada Teia DomGemiv"></div>
+<div class="pd-t"><span class="pd-m">DomGemiv</span><h3>Pomada Teia</h3><p>Cream Hair Fix, para modelar com textura · 80 g</p>
+<div class="pd-b"><b>R$ 45</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="cabelo"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Pasta%20Efeito%20Nuvem%20Jaboque%20%28R%24%2065%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/pasta-nuvem-jaboque.webp" width="640" height="800" loading="lazy" alt="Pasta Efeito Nuvem Jaboque"></div>
+<div class="pd-t"><span class="pd-m">Jaboque</span><h3>Pasta Efeito Nuvem</h3><p>Fixação média e sem álcool · 80 g</p>
+<div class="pd-b"><b>R$ 65</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="cabelo"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Pasta%20Efeito%20Matte%20Jaboque%20%28R%24%2065%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/pasta-matte-jaboque.webp" width="640" height="800" loading="lazy" alt="Pasta Efeito Matte Jaboque"></div>
+<div class="pd-t"><span class="pd-m">Jaboque</span><h3>Pasta Efeito Matte</h3><p>Acabamento seco, sem brilho · 80 g</p>
+<div class="pd-b"><b>R$ 65</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="cabelo"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Pomada%20Efeito%20Molhado%20Jaboque%20%28R%24%2045%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/pomada-molhado-jaboque.webp" width="640" height="800" loading="lazy" alt="Pomada Efeito Molhado Jaboque"></div>
+<div class="pd-t"><span class="pd-m">Jaboque</span><h3>Pomada Efeito Molhado</h3><p>Ultra White, alta fixação · 80 g</p>
+<div class="pd-b"><b>R$ 45</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="cabelo"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Pomada%20Efeito%20Matte%20Vintage%20%28R%24%2055%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/pomada-vintage-matte.webp" width="640" height="800" loading="lazy" alt="Pomada Efeito Matte Vintage"></div>
+<div class="pd-t"><span class="pd-m">Vintage</span><h3>Pomada Efeito Matte</h3><p>Efeito seco, fixação extra forte · 150 g</p>
+<div class="pd-b"><b>R$ 55</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="cabelo"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Leave-in%20Finalizador%20Jaboque%20%28R%24%2085%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/leave-in-jaboque.webp" width="640" height="800" loading="lazy" alt="Leave-in Finalizador Jaboque"></div>
+<div class="pd-t"><span class="pd-m">Jaboque</span><h3>Leave-in Finalizador</h3><p>Anti-frizz e hidratação · 240 ml</p>
+<div class="pd-b"><b>R$ 85</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="barba"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20%C3%93leo%20para%20Barba%20DomGemiv%20%28R%24%2060%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/oleo-barba-domgemiv.webp" width="640" height="800" loading="lazy" alt="Óleo para Barba DomGemiv"></div>
+<div class="pd-t"><span class="pd-m">DomGemiv</span><h3>Óleo para Barba</h3><p>Fios macios e alinhados · 30 ml</p>
+<div class="pd-b"><b>R$ 60</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="barba"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Balm%20para%20Barba%20DomGemiv%20%28R%24%2060%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/balm-barba-domgemiv.webp" width="640" height="800" loading="lazy" alt="Balm para Barba DomGemiv"></div>
+<div class="pd-t"><span class="pd-m">DomGemiv</span><h3>Balm para Barba</h3><p>Hidrata e alinha os fios · 150 ml</p>
+<div class="pd-b"><b>R$ 60</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="barba"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20%C3%93leo%20para%20Barba%20Loffe%20%28R%24%2060%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/oleo-barba-loffe.webp" width="640" height="800" loading="lazy" alt="Óleo para Barba Loffe"></div>
+<div class="pd-t"><span class="pd-m">Loffe</span><h3>Óleo para Barba</h3><p>Linha Barber Man · 35 ml</p>
+<div class="pd-b"><b>R$ 60</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="barba"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Balm%20para%20Barba%20Loffe%20%28R%24%2060%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/balm-barba-loffe.webp" width="640" height="800" loading="lazy" alt="Balm para Barba Loffe"></div>
+<div class="pd-t"><span class="pd-m">Loffe</span><h3>Balm para Barba</h3><p>Linha Barber Man · 170 g</p>
+<div class="pd-b"><b>R$ 60</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="tratamento"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Blend%20T%C3%B4nico%20Capilar%20Loffe%20%28R%24%20100%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/blend-loffe.webp" width="640" height="800" loading="lazy" alt="Blend Tônico Capilar Loffe"></div>
+<div class="pd-t"><span class="pd-m">Loffe</span><h3>Blend Tônico Capilar</h3><p>Linha Barber Man · 110 ml</p>
+<div class="pd-b"><b>R$ 100</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="tratamento"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Shampoo%20Fresh%20Menthol%20Loffe.%20Qual%20o%20valor%3F" target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/shampoo-loffe.webp" width="640" height="800" loading="lazy" alt="Shampoo Fresh Menthol Loffe"></div>
+<div class="pd-t"><span class="pd-m">Loffe</span><h3>Shampoo Fresh Menthol</h3><p>Controle de oleosidade e caspa · 240 ml</p>
+<div class="pd-b"><b>Consulte</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li><li class="pd-c r" data-g="tratamento"><a href="https://wa.me/5534998567921?text=Ol%C3%A1%21%20Vi%20no%20site%20da%20Savana%20e%20quero%20o%20produto%20Shampoo%20%2B%20Condicionador%20T%26T%2012%20%28R%24%20100%29." target="_blank" rel="noopener">
+<div class="pd-f"><img src="FOTOS/produtos/shampoo-condicionador-tt.webp" width="640" height="800" loading="lazy" alt="Shampoo + Condicionador T&T 12"></div>
+<div class="pd-t"><span class="pd-m">T&T 12</span><h3>Shampoo + Condicionador</h3><p>Kit com minoxidil na fórmula · 500 ml cada</p>
+<div class="pd-b"><b>R$ 100</b><span>Quero este<svg class="i" aria-hidden="true"><use href="#seta"/></svg></span></div></div></a></li></ul>
+    <p class="pd-n">Estoque e preços podem mudar. Confirme no WhatsApp antes de passar para buscar.</p>
+  </div>
+</section>
+<script>(function(){var b=document.querySelectorAll('.pd-ch button'),c=document.querySelectorAll('.pd-c');b.forEach(function(x){x.addEventListener('click',function(){var g=x.dataset.g;b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});c.forEach(function(k){k.hidden=!(g==='todos'||k.dataset.g===g)})})})})();</script>
+<!--/PRODUTOS-->
 
 <section class="espaco" id="sobre">
   <div class="espaco-p">
